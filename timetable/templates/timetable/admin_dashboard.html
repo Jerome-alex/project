@@ -1,0 +1,16 @@
+{% extends 'timetable/base.html' %}
+{% block content %}
+  <h2>Admin Dashboard</h2>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="action" value="generate">
+    <label>Weeks to generate: <input type="number" name="weeks" value="1" min="1" max="4"></label>
+    <button type="submit">Generate Timetable (GA)</button>
+  </form>
+  <h3>Messages</h3>
+  <ul>
+    {% for m in messages %}
+      <li>{{ m.teacher }} - {{ m.reason }} - {{ m.subject }} - {{ m.created_at }}</li>
+    {% empty %}<li>No messages</li>{% endfor %}
+  </ul>
+  <p><a href="{% url 'timetable:download_pdf' %}">Download PDF</a></p>
+{% endblock %}

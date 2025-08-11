@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    table { width:100%; border-collapse: collapse }
+    td, th { border:1px solid #333; padding:4px }
+  </style>
+</head>
+<body>
+  <h1>Timetable</h1>
+  <table>
+    <thead><tr><th>Week</th><th>Day</th><th>Period</th><th>Teacher</th><th>Subject</th><th>Classroom</th></tr></thead>
+    <tbody>
+      {% for s in slots %}
+      <tr>
+        <td>{{ s.week }}</td>
+        <td>{{ s.get_day_display }}</td>
+        <td>{{ s.period }}</td>
+        <td>{{ s.teacher }}</td>
+        <td>{{ s.subject }}</td>
+        <td>{{ s.classroom }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

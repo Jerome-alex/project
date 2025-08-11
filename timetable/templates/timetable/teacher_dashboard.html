@@ -1,0 +1,13 @@
+{% extends 'timetable/base.html' %}
+{% block content %}
+  <h2>Teacher Dashboard</h2>
+  <h3>Your Timetable</h3>
+  <table>
+    <tr><th>Day</th><th>Period</th><th>Subject</th><th>Classroom</th></tr>
+    {% for s in slots %}
+      <tr><td>{{ s.get_day_display }}</td><td>{{ s.period }}</td><td>{{ s.subject }}</td><td>{{ s.classroom }}</td></tr>
+    {% empty %}<tr><td colspan="4">No slots</td></tr>{% endfor %}
+  </table>
+  <h3>Send Message</h3>
+  <form method="post" action="{% url 'timetable:send_message' %}">{% csrf_token %}{{ form.as_p }}<button>Send</button></form>
+{% endblock %}
