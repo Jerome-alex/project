@@ -1,0 +1,4 @@
+Django>=4.2
+xhtml2pdf>=0.2.8
+numpy>=1.24
+python-dotenv>=1.0
